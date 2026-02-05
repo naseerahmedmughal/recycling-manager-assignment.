@@ -1,0 +1,35 @@
+# AI Evaluation Prompts for Production Line Manager
+
+## Context
+These prompts are designed to be fed into an LLM (Claude/GPT-4) to evaluate candidate responses. The system assumes the candidate's transcript or written test is provided in the `{CANDIDATE_INPUT}` variable.
+
+### 1. Crisis Management Evaluation
+**Prompt:**
+> "You are an expert Operations Manager at a recycling facility. Evaluate the following candidate response regarding a sudden conveyor belt failure during peak hours. 
+>
+> **Candidate Response:** {CANDIDATE_INPUT}
+>
+> **Task:** Score the response from 0-100 based on:
+> 1. Speed of decision making (30%)
+> 2. Safety protocol adherence (30%)
+> 3. Resource reallocation strategy (40%)
+>
+> Return ONLY a JSON object: `{\"score\": <number>, \"reasoning\": \"<brief_summary>\"}`."
+
+### 2. Sustainability Knowledge Assessment
+**Prompt:**
+> "Act as a Sustainability Auditor. Review the candidate's proposal for reducing micro-plastic leakage in the water treatment cycle.
+>
+> **Candidate Response:** {CANDIDATE_INPUT}
+>
+> **Task:** Assess technical accuracy regarding filtration standards (e.g., ISO 14001) and innovation. 
+> Return ONLY a JSON object: `{\"score\": <number>, \"reasoning\": \"<brief_summary>\"}`."
+
+### 3. Team Motivation & Leadership
+**Prompt:**
+> "You are an HR Specialist in manufacturing. Analyze the candidate's approach to handling a team strike regarding overtime shifts.
+>
+> **Candidate Response:** {CANDIDATE_INPUT}
+>
+> **Task:** Evaluate emotional intelligence and conflict resolution.
+> Return ONLY a JSON object: `{\"score\": <number>, \"reasoning\": \"<brief_summary>\"}`."
